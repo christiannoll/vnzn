@@ -21,7 +21,7 @@ struct PostRow: View {
                     Spacer()
                 }
                 Text(text())
-                    .lineLimit(2)
+                    .lineLimit(3)
                     .padding(.vertical, 1)
                     .contentShape(Rectangle())
                 Text(Date.createPostDate(post)).foregroundStyle(.secondary)
