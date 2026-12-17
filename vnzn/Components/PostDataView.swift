@@ -91,6 +91,9 @@ struct PostDataView: View {
         else if url.absoluteString.starts(with: "#ai") {
             router.currentNavigationPath.append(NavigationTarget.ai)
         }
+        else if url.absoluteString.starts(with: "#art") {
+            router.currentNavigationPath.append(NavigationTarget.photos)
+        }
         else if url.absoluteString.starts(with: "#portal") {
             router.currentNavigationPath.append(NavigationTarget.portal)
         }
