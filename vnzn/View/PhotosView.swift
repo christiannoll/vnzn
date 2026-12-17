@@ -33,7 +33,7 @@ struct PhotosView: View {
             orientation = newOrientation
         }
         .onAppear {
-            if let tagItem = metaData.tags.getTagItem("Foto") {
+            if let tagItem = metaData.tags.getTagItem(tagItemKey) {
                 posts = tagItem.posts
             }
         }
@@ -46,6 +46,10 @@ struct PhotosView: View {
         }
         .navigationTitle("Fotos")
         .scrollContentBackground(.hidden)
+    }
+    
+    private var tagItemKey: String {
+        VnznEnv.isCurrentLanguageEnglish ? "Photo" : "Foto"
     }
 }
 
