@@ -1,10 +1,13 @@
 import Foundation
 
+@Observable
 class TagItem: Identifiable, Hashable {
     
     private let _key: String
     private let folderName: String
     var posts: [Post] = []
+    
+    private var links: [String: String] = [:]
 
     var id: String { _key }
 
@@ -17,6 +20,10 @@ class TagItem: Identifiable, Hashable {
 
     var numberOfPosts: String {
         "\(posts.count)"
+    }
+    
+    var numberOfLinks: Int {
+        links.count
     }
 
     var tagTitle: String {
@@ -38,6 +45,19 @@ class TagItem: Identifiable, Hashable {
     
     func hash(into hasher: inout Hasher) {
         hasher.combine(key)
+    }
+    
+    func addLinks(_ postsWithLinks: [Post]) async {
+        for post in posts {
+            if let postWithLinks = postsWithLinks.first(where: { $0 == post }) {
+                for link in postWithLinks.links {
+                    let urlString = link.key
+                    if urlString.contains("wikipedia.org") {
+                        links[link.key] = link.value
+                    }
+                }
+            }
+        }
     }
 }
 
