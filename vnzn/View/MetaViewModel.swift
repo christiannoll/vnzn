@@ -28,6 +28,7 @@ class MetaViewModel {
         metaItems.append(MetaItem(navigationTarget: .tags, title: "Kategorien"))
         metaItems.append(MetaItem(navigationTarget: .index, title: "Index"))
         metaItems.append(MetaItem(navigationTarget: .serials, title: "Serien"))
+        metaItems.append(MetaItem(navigationTarget: .links, title: "Links"))
         metaItems.append(MetaItem(navigationTarget: .archive, title: "Archiv"))
         metaItems.append(MetaItem(navigationTarget: .statistics, title: "Statistik"))
         metaItems.append(MetaItem(navigationTarget: .timeline, title: "Timeline"))

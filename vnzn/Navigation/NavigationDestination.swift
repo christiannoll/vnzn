@@ -10,6 +10,8 @@ struct NavigationDestination: ViewModifier {
                     TagItemView(tagItem: tagItem)
                 case .serials:
                     SerialsView()
+                case .links:
+                    LinksView()
                 case .archive:
                     ArchiveView()
                 case .archiveMonth(let archiveMonth):
