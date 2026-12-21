@@ -32,5 +32,17 @@ struct LinksView: View {
                 await metaData.tags.createTags(posts)
             }
         }
+        .navigationTitle("Links")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("sort", systemImage: "chevron.up.chevron.down") {
+                    sort()
+                }
+            }
+        }
+    }
+    
+    private func sort() {
+        metaData.tags.sortByNextOrder()
     }
 }

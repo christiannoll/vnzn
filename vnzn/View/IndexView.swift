@@ -37,6 +37,7 @@ struct IndexView: View {
                 .buttonStyle(.plain)
             }
         }
+        .contentMargins(.top, 34)
         .task {
             if metaData.index.indexItems.isEmpty {
                 await metaData.index.createIndex(posts)
@@ -45,7 +46,6 @@ struct IndexView: View {
         .selectNavigationDestination()
         .navigationTitle("Index")
         .searchable(text: $searchText, placement: .automatic, prompt: "Index durchsuchen")
-        .toolbarBackground(.visible, for: .tabBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("sort", systemImage: "chevron.up.chevron.down") {

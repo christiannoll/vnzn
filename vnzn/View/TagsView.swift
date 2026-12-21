@@ -3,23 +3,14 @@ import SwiftData
 
 struct TagsView: View {
 
-    @State private var searchText = ""
     @Query(sort: \Post.date) var posts: [Post]
 
     @Environment(MetaData.self) var metaData: MetaData
     @Environment(Router.self) var router: Router
 
-    var searchResults: [TagItem] {
-        if searchText.isEmpty {
-            return metaData.tags.tagItems
-        } else {
-            return metaData.tags.tagItems.filter { $0.key.lowercased().contains(searchText.lowercased()) }
-        }
-    }
-
     var body: some View {
         List {
-            ForEach(searchResults) { tagItem in
+            ForEach(metaData.tags.tagItems) { tagItem in
                 Button {
                     router.currentNavigationPath.append(NavigationTarget.tag(tagItem))
                 } label: {
@@ -41,10 +32,7 @@ struct TagsView: View {
                 await metaData.tags.createTags(posts)
             }
         }
-        .searchable(text: $searchText, placement: .automatic, prompt: "Kategorien durchsuchen")
-        .selectNavigationDestination()
         .navigationTitle("Kategorien")
-        .toolbarBackground(.visible, for: .tabBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("sort", systemImage: "chevron.up.chevron.down") {
@@ -56,7 +44,5 @@ struct TagsView: View {
 
     private func sort() {
         metaData.tags.sortByNextOrder()
-        searchText = " "
-        searchText = ""
     }
 }
