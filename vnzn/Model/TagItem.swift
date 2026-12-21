@@ -48,16 +48,14 @@ class TagItem: Identifiable, Hashable {
     }
     
     func addLinks(_ postsWithLinks: [Post]) async {
-        for post in posts {
-            if let postWithLinks = postsWithLinks.first(where: { $0 == post }) {
-                for link in postWithLinks.links {
-                    let urlString = link.key
-                    if urlString.contains("wikipedia.org") {
-                        links[link.key] = link.value
-                    }
-                }
-            }
-        }
+        let ownPosts = Set(posts)
+        let wikipediaLinks = postsWithLinks
+            .filter { ownPosts.contains($0) }
+            .flatMap { $0.links }
+            .filter { $0.key.contains("wikipedia.org") }
+            .map { ($0.key, $0.value) }
+
+        links.merge(wikipediaLinks) { _, new in new }
     }
 }
 
