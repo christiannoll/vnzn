@@ -41,7 +41,6 @@ struct TagsView: View {
                 await metaData.tags.createTags(posts)
             }
         }
-        .contentMargins(.top, 0)
         .searchable(text: $searchText, placement: .automatic, prompt: "Kategorien durchsuchen")
         .selectNavigationDestination()
         .navigationTitle("Kategorien")
