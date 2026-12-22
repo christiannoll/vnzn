@@ -7,7 +7,7 @@ class TagItem: Identifiable, Hashable {
     private let folderName: String
     var posts: [Post] = []
     
-    private var links: [String: String] = [:]
+    private var _links: [String: String] = [:]
 
     var id: String { _key }
 
@@ -17,13 +17,17 @@ class TagItem: Identifiable, Hashable {
         self._key = key
         self.folderName = folderName
     }
+    
+    var links: [String: String] {
+        _links
+    }
 
     var numberOfPosts: String {
         "\(posts.count)"
     }
     
     var numberOfLinks: Int {
-        links.count
+        _links.count
     }
 
     var tagTitle: String {
@@ -55,7 +59,7 @@ class TagItem: Identifiable, Hashable {
             .filter { $0.key.contains("wikipedia.org") }
             .map { ($0.key, $0.value) }
 
-        links.merge(wikipediaLinks) { _, new in new }
+        _links.merge(wikipediaLinks) { _, new in new }
     }
 }
 

@@ -118,6 +118,7 @@
 				Extensions/DateExtension.swift,
 				Extensions/LocaleExtension.swift,
 				Extensions/NotificationExtension.swift,
+				Extensions/StringExtension.swift,
 				Markdown/FormatBuilder.swift,
 				Markdown/MarkdownNode.swift,
 				Markdown/MarkdownParser.swift,

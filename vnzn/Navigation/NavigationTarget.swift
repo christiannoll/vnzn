@@ -35,4 +35,5 @@ enum NavigationTarget: Hashable {
     case web(URL)
     case portal
     case links
+    case link(TagItem)
 }

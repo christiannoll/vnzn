@@ -14,7 +14,7 @@ struct LinksView: View {
             ForEach(metaData.tags.tagItems) { tagItem in
                 if tagItem.numberOfLinks > 0 {
                     Button {
-                        router.currentNavigationPath.append(NavigationTarget.tag(tagItem))
+                        router.currentNavigationPath.append(NavigationTarget.link(tagItem))
                     } label: {
                         HStack {
                             Text(tagItem.key)
