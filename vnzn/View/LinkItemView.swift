@@ -27,10 +27,11 @@ struct LinkItemView: View {
                                 .foregroundStyle(.primary)
                             Text(item.url.host() ?? "")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.gray)
                         }
                     } icon: {
                         Image(systemName: item.icon)
+                            .foregroundStyle(.gray)
                     }
                     Spacer()
                     Image(systemName: "arrow.up.right")
