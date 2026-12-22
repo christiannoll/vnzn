@@ -7,50 +7,80 @@ struct LinkItem: Identifiable {
     let icon: String
 }
 
+struct LinkSection: Identifiable {
+    let letter: String
+    let items: [LinkItem]
+    var id: String { letter }
+}
+
 struct LinkItemView: View {
     
     private let tagItem: TagItem
-    private var linkItems = [LinkItem]()
+    private let sections: [LinkSection]
     
     init(tagItem: TagItem) {
         self.tagItem = tagItem
-        initLinkItems()
+        self.sections = Self.makeSections(from: tagItem)
     }
     
     var body: some View {
-        List(linkItems) { item in
-            Link(destination: item.url) {
-                HStack {
-                    Label {
-                        VStack(alignment: .leading) {
-                            Text(item.title)
-                                .foregroundStyle(.primary)
-                            Text(item.url.host() ?? "")
-                                .font(.caption)
-                                .foregroundStyle(.gray)
-                        }
-                    } icon: {
-                        Image(systemName: item.icon)
-                            .foregroundStyle(.gray)
+        List {
+            ForEach(sections) { section in
+                Section(section.letter) {
+                    ForEach(section.items) { item in
+                        row(for: item)
                     }
-                    Spacer()
-                    Image(systemName: "arrow.up.right")
-                        .foregroundStyle(.tertiary)
                 }
             }
         }
         .navigationTitle(tagItem.key)
     }
     
-    mutating private func initLinkItems() {
-        for link in tagItem.links {
-            var title = link.value.capitalizingFirstLetter()
-            title = title.trimmingCharacters(in: CharacterSet(charactersIn: "\""))
-            let linkItem = LinkItem(title: title,
-                                    url: URL(string: link.key)!,
-                                    icon: "globe")
-            linkItems.append(linkItem)
+    private func row(for item: LinkItem) -> some View {
+        Link(destination: item.url) {
+            HStack {
+                Label {
+                    VStack(alignment: .leading) {
+                        Text(item.title)
+                            .foregroundStyle(.primary)
+                        Text(item.url.host() ?? "")
+                            .font(.caption)
+                            .foregroundStyle(.gray)
+                    }
+                } icon: {
+                    Image(systemName: item.icon)
+                        .foregroundStyle(.gray)
+                }
+                Spacer()
+                Image(systemName: "arrow.up.right")
+                    .foregroundStyle(.tertiary)
+            }
         }
-        linkItems.sort { $0.title < $1.title }
+    }
+    
+    private static func makeSections(from tagItem: TagItem) -> [LinkSection] {
+        var items = [LinkItem]()
+        for link in tagItem.links {
+            guard let url = URL(string: link.key) else { continue }
+            let title = link.value
+                .trimmingCharacters(in: CharacterSet(charactersIn: "\""))
+                .capitalizingFirstLetter()
+            items.append(LinkItem(title: title, url: url, icon: "globe"))
+        }
+        items.sort { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
+        
+        let grouped = Dictionary(grouping: items) { item -> String in
+            // Ä -> A, Ö -> O usw.
+            let first = String(item.title.prefix(1))
+                .folding(options: .diacriticInsensitive,
+                         locale: Locale(identifier: "de_DE"))
+                .uppercased()
+            // Ziffern und Sonderzeichen sammeln
+            return first.first?.isLetter == true ? first : "#"
+        }
+        
+        return grouped
+            .map { LinkSection(letter: $0.key, items: $0.value) }
+            .sorted { $0.letter.localizedStandardCompare($1.letter) == .orderedAscending }
     }
 }
