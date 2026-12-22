@@ -43,11 +43,13 @@ struct LinkItemView: View {
     
     mutating private func initLinkItems() {
         for link in tagItem.links {
-            let title = link.value.capitalizingFirstLetter()
+            var title = link.value.capitalizingFirstLetter()
+            title = title.trimmingCharacters(in: CharacterSet(charactersIn: "\""))
             let linkItem = LinkItem(title: title,
                                     url: URL(string: link.key)!,
                                     icon: "globe")
             linkItems.append(linkItem)
         }
+        linkItems.sort { $0.title < $1.title }
     }
 }
