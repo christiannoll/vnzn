@@ -18,22 +18,47 @@ struct LinkItemView: View {
     private let tagItem: TagItem
     private let sections: [LinkSection]
     
+    @State private var orientation = UIDeviceOrientation.unknown
+    
+    let columns = [
+        GridItem(.adaptive(minimum: 220))
+    ]
+    
     init(tagItem: TagItem) {
         self.tagItem = tagItem
         self.sections = Self.makeSections(from: tagItem)
     }
     
     var body: some View {
-        List {
-            ForEach(sections) { section in
-                Section(section.letter) {
-                    ForEach(section.items) { item in
-                        row(for: item)
+        Group {
+            if orientation.isLandscape {
+                ScrollView {
+                    LazyVGrid(columns: columns, spacing: 30) {
+                        ForEach(sections) { section in
+                            Section(section.letter) {
+                                ForEach(section.items) { item in
+                                    row(for: item)
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                List {
+                    ForEach(sections) { section in
+                        Section(section.letter) {
+                            ForEach(section.items) { item in
+                                row(for: item)
+                            }
+                        }
                     }
                 }
             }
         }
         .navigationTitle(tagItem.key)
+        .onRotate { newOrientation in
+            orientation = newOrientation
+        }
     }
     
     private func row(for item: LinkItem) -> some View {
