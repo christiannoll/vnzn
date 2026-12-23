@@ -54,6 +54,12 @@ struct LinkParser {
             switch markDownNode {
             case .text(let text):
                 s.append(text)
+            case .italic(let nodes):
+                s.append(parseLinkText(nodes))
+            case .parenthesis(let nodes):
+                s.append("(")
+                s.append(parseLinkText(nodes))
+                s.append(")")
             default:
                 break
             }
