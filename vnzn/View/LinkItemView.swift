@@ -42,6 +42,7 @@ struct LinkItemView: View {
                             }
                         }
                     }
+                    .padding(.horizontal, 20)
                 }
             } else {
                 List {
