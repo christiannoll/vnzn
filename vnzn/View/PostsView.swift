@@ -44,7 +44,6 @@ struct PostsView: View {
                 }
             }
             .contentMargins(.top, verticalSizeClass == .compact ? 0 : nil, for: .scrollContent)
-            .navigationBarTitleDisplayMode(verticalSizeClass == .compact ? .inline : .automatic)
             .selectNavigationDestination()
             .scrollContentBackground(.hidden)
             .navigationTitle("v.n.z.n")
