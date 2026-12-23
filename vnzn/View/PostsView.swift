@@ -14,6 +14,7 @@ struct PostsView: View {
 
     @AppStorage("appearance") private var appearance: Appearance = .system
     @Environment(\.colorScheme) private var systemColorScheme
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     @Query() var postsVisibilities: [PostsVisibility]
     var postsVisibility: PostsVisibility? {
@@ -42,6 +43,8 @@ struct PostsView: View {
                         .accessibilityAddTraits(.isButton)
                 }
             }
+            .contentMargins(.top, verticalSizeClass == .compact ? 0 : nil, for: .scrollContent)
+            .navigationBarTitleDisplayMode(verticalSizeClass == .compact ? .inline : .automatic)
             .selectNavigationDestination()
             .scrollContentBackground(.hidden)
             .navigationTitle("v.n.z.n")
