@@ -6,6 +6,7 @@ struct MetaView: View {
     @Environment(Router.self) var router: Router
     @Environment(MetaData.self) var metaData: MetaData
     @Environment(SiteStatistics.self) var statistics: SiteStatistics
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     @State private var viewModel = MetaViewModel()
 
@@ -51,6 +52,7 @@ struct MetaView: View {
                     await statistics.createStatistics(posts, index: metaData.index, tags: metaData.tags, serials: metaData.serials)
                 }
             }
+            .contentMargins(.top, verticalSizeClass == .compact ? 0 : nil, for: .scrollContent)
             .selectNavigationDestination()
             .navigationTitle("Meta")
             .toolbarBackground(.visible, for: .tabBar)
