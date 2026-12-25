@@ -7,6 +7,8 @@ struct TagsView: View {
 
     @Environment(MetaData.self) var metaData: MetaData
     @Environment(Router.self) var router: Router
+    
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     var body: some View {
         List {
@@ -27,6 +29,7 @@ struct TagsView: View {
                 .buttonStyle(.plain)
             }
         }
+        .contentMargins(.top, verticalSizeClass == .compact ? 0 : nil, for: .scrollContent)
         .task {
             if metaData.tags.tagItems.isEmpty {
                 await metaData.tags.createTags(posts)
