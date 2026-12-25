@@ -49,3 +49,12 @@ struct MetaDuoView: View {
         .arrangementViewStyle(.split.axes(.horizontal))
     }
 }
+
+struct IgnoreInnerInset: ViewModifier {
+    @Environment(\.splitArrangementAxis) private var axis
+    let edge: Edge.Set
+
+    func body(content: Content) -> some View {
+        content.ignoresSafeArea(.container, edges: axis == .horizontal ? edge : [])
+    }
+}

@@ -6,6 +6,8 @@ struct PostView: View {
     let posts: [Post]
     @Environment(MetaData.self) var metaData: MetaData
     @Environment(Router.self) var router: Router
+    
+    @Environment(\.splitArrangementAxis) private var axis
 
     @State private var isSafariPresented = false
     @State private var urlToOpen: URL?
@@ -50,6 +52,7 @@ struct PostView: View {
                 }
             }
         }
+        .modifier(IgnoreInnerInset(edge: .trailing))
         .onDisappear {
             DispatchQueue.main.async {
                 SwiftDataService.shared.saveHistoryItem(post: viewModel.post)

@@ -15,6 +15,7 @@ struct PostsView: View {
     @AppStorage("appearance") private var appearance: Appearance = .system
     @Environment(\.colorScheme) private var systemColorScheme
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.splitArrangementAxis) private var axis
 
     @Query() var postsVisibilities: [PostsVisibility]
     var postsVisibility: PostsVisibility? {
@@ -43,6 +44,7 @@ struct PostsView: View {
                         .accessibilityAddTraits(.isButton)
                 }
             }
+            .modifier(IgnoreInnerInset(edge: .trailing))
             .contentMargins(.top, verticalSizeClass == .compact ? 0 : nil, for: .scrollContent)
             .selectNavigationDestination()
             .scrollContentBackground(.hidden)
@@ -58,7 +60,7 @@ struct PostsView: View {
             }
             .toolbar {
                 PostsVisibilityView()
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: axis == .horizontal ? .topBarLeading : .topBarTrailing) {
                     Button("settings", systemImage: "gearshape") {
                         settingsVisible.toggle()
                     }
