@@ -3,9 +3,9 @@ import SwiftUI
 struct PhotosView: View {
     
     @State private var posts: [Post] = []
-    @State private var orientation = UIDeviceOrientation.unknown
 
     @Environment(MetaData.self) var metaData: MetaData
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     let columns = [
         GridItem(.adaptive(minimum: 220))
@@ -13,7 +13,7 @@ struct PhotosView: View {
 
     var body: some View {
         Group {
-            if orientation.isLandscape {
+            if verticalSizeClass == .compact {
                 ScrollView {
                     LazyVGrid(columns: columns, spacing: 10) {
                         ForEach (posts) { post in
@@ -29,9 +29,7 @@ struct PhotosView: View {
                 }
             }
         }
-        .onRotate { newOrientation in
-            orientation = newOrientation
-        }
+        .contentMargins(.top, verticalSizeClass == .compact ? 0 : nil, for: .scrollContent)
         .onAppear {
             if let tagItem = metaData.tags.getTagItem(tagItemKey) {
                 posts = tagItem.posts
