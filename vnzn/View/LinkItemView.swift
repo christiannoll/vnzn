@@ -18,7 +18,7 @@ struct LinkItemView: View {
     private let tagItem: TagItem
     private let sections: [LinkSection]
     
-    @State private var orientation = UIDeviceOrientation.unknown
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     
     let columns = [
         GridItem(.adaptive(minimum: 220))
@@ -31,7 +31,7 @@ struct LinkItemView: View {
     
     var body: some View {
         Group {
-            if orientation.isLandscape {
+            if verticalSizeClass == .compact {
                 ScrollView {
                     LazyVGrid(columns: columns, spacing: 30) {
                         ForEach(sections) { section in
@@ -57,9 +57,6 @@ struct LinkItemView: View {
             }
         }
         .navigationTitle(tagItem.key)
-        .onRotate { newOrientation in
-            orientation = newOrientation
-        }
     }
     
     private func row(for item: LinkItem) -> some View {
