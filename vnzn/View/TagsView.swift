@@ -29,6 +29,7 @@ struct TagsView: View {
                 .buttonStyle(.plain)
             }
         }
+        .modifier(IgnoreInnerInset(edge: .trailing))
         .contentMargins(.top, verticalSizeClass == .compact ? 0 : nil, for: .scrollContent)
         .task {
             if metaData.tags.tagItems.isEmpty {

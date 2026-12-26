@@ -27,6 +27,7 @@ struct TagItemView: View {
                 }
             }
         }
+        .modifier(IgnoreInnerInset(edge: .trailing))
         .onRotate { newOrientation in
             orientation = newOrientation
         }
