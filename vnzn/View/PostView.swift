@@ -52,6 +52,7 @@ struct PostView: View {
                 }
             }
         }
+        .padding(.horizontal, 8)
         .modifier(IgnoreInnerInset(edge: .trailing))
         .onDisappear {
             DispatchQueue.main.async {
