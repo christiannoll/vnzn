@@ -52,6 +52,7 @@ struct MetaView: View {
                     await statistics.createStatistics(posts, index: metaData.index, tags: metaData.tags, serials: metaData.serials)
                 }
             }
+            .modifier(IgnoreInnerInset(edge: .trailing))
             .contentMargins(.top, verticalSizeClass == .compact ? 0 : nil, for: .scrollContent)
             .selectNavigationDestination()
             .navigationTitle("Meta")
