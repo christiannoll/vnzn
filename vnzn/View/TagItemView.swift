@@ -3,7 +3,7 @@ import SwiftUI
 struct TagItemView: View {
     
     let tagItem: TagItem
-    @State private var orientation = UIDeviceOrientation.unknown
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     let columns = [
         GridItem(.adaptive(minimum: 220))
@@ -11,7 +11,7 @@ struct TagItemView: View {
 
     var body: some View {
         Group {
-            if orientation.isLandscape && tagItem.isImageTag() {
+            if verticalSizeClass == .compact && tagItem.isImageTag() {
                 ScrollView {
                     LazyVGrid(columns: columns, spacing: 10) {
                         ForEach (tagItem.posts) { post in
@@ -28,9 +28,6 @@ struct TagItemView: View {
             }
         }
         .modifier(IgnoreInnerInset(edge: .trailing))
-        .onRotate { newOrientation in
-            orientation = newOrientation
-        }
         .navigationTitle(tagItem.key)
         .scrollContentBackground(.hidden)
     }
