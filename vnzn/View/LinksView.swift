@@ -9,6 +9,8 @@ struct LinksView: View {
     @Environment(Router.self) var router: Router
     @Environment(SiteStatistics.self) var statistics: SiteStatistics
     
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    
     var body: some View {
         List {
             ForEach(metaData.tags.tagItems) { tagItem in
@@ -30,6 +32,8 @@ struct LinksView: View {
                 }
             }
         }
+        .modifier(IgnoreInnerInset(edge: .trailing))
+        .contentMargins(.top, verticalSizeClass == .compact ? 0 : nil, for: .scrollContent)
         .task {
             if metaData.tags.tagItems.isEmpty {
                 await metaData.tags.createTags(posts)

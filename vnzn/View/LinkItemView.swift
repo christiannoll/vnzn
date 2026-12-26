@@ -56,6 +56,7 @@ struct LinkItemView: View {
                 }
             }
         }
+        .modifier(IgnoreInnerInset(edge: .trailing))
         .navigationTitle(tagItem.key)
     }
     
