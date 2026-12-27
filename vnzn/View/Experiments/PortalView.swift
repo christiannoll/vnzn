@@ -27,5 +27,6 @@ struct PortalView: View {
             }
         }
         .navigationTitle("Das Portal")
+        .modifier(IgnoreInnerInset(edge: .trailing))
     }
 }
