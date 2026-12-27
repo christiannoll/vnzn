@@ -6,6 +6,8 @@ struct SerialsView: View {
     @Query(sort: \Post.date) var posts: [Post]
     @Environment(MetaData.self) var metaData: MetaData
     @Environment(Router.self) var router: Router
+    
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     var body: some View {
         List {
@@ -26,6 +28,8 @@ struct SerialsView: View {
                 .buttonStyle(.plain)
             }
         }
+        .modifier(IgnoreInnerInset(edge: .trailing))
+        .contentMargins(.top, verticalSizeClass == .compact ? 0 : nil, for: .scrollContent)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("sort", systemImage: "chevron.up.chevron.down") {
