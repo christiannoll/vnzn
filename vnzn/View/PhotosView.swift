@@ -42,6 +42,8 @@ struct PhotosView: View {
                 }
             }
         }
+        .modifier(IgnoreInnerInset(edge: .trailing))
+        .contentMargins(.top, verticalSizeClass == .compact ? 0 : nil, for: .scrollContent)
         .navigationTitle("Fotos")
         .scrollContentBackground(.hidden)
     }
