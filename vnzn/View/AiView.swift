@@ -20,6 +20,7 @@ struct AiView: View {
         }
         .navigationTitle(key)
         .scrollContentBackground(.hidden)
+        .modifier(IgnoreInnerInset(edge: .trailing))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("sort", systemImage: "chevron.up.chevron.down") {
