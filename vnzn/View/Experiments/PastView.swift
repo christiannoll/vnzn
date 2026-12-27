@@ -40,6 +40,7 @@ struct PastView: View {
             }
         }
         .navigationTitle("Heute")
+        .modifier(IgnoreInnerInset(edge: .trailing))
         .background(alignment: .trailing) {
             if let urlToOpen {
                 SafariViewControllerPresenter(url: urlToOpen, isPresented: $isSafariPresented)

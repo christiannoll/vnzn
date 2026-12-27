@@ -10,6 +10,7 @@ struct ExperimentsView: View {
         }
         .navigationTitle("Experimente")
         .buttonStyle(.plain)
+        .modifier(IgnoreInnerInset(edge: .trailing))
     }
 }
 
