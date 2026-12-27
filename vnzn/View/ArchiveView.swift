@@ -5,6 +5,8 @@ struct ArchiveView: View {
 
     @Environment(MetaData.self) var metaData: MetaData
     @Query(sort: \Post.date, order: .reverse) var posts: [Post]
+    
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     @State var years: [ArchiveYear] = []
 
@@ -26,6 +28,8 @@ struct ArchiveView: View {
                     years = metaData.archive.years
                 }
             }
+            .modifier(IgnoreInnerInset(edge: .trailing))
+            .contentMargins(.top, verticalSizeClass == .compact ? 0 : nil, for: .scrollContent)
     }
 }
 
