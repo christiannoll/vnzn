@@ -10,6 +10,7 @@ struct IndexItemView: View {
                 PostRow(post: post, posts: indexItem.posts, action: {})
             }
         }
+        .modifier(IgnoreInnerInset(edge: .trailing))
         .navigationTitle(indexItem.key)
         .scrollContentBackground(.hidden)
     }

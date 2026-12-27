@@ -8,6 +8,8 @@ struct IndexView: View {
 
     @Environment(MetaData.self) var metaData: MetaData
     @Environment(Router.self) var router: Router
+    
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     var searchResults: [IndexItem] {
         if searchText.isEmpty {
@@ -37,12 +39,13 @@ struct IndexView: View {
                 .buttonStyle(.plain)
             }
         }
-        .contentMargins(.top, 34)
         .task {
             if metaData.index.indexItems.isEmpty {
                 await metaData.index.createIndex(posts)
             }
         }
+        .modifier(IgnoreInnerInset(edge: .trailing))
+        .contentMargins(.top, verticalSizeClass == .compact ? 0 : nil, for: .scrollContent)
         .selectNavigationDestination()
         .navigationTitle("Index")
         .searchable(text: $searchText, placement: .automatic, prompt: "Index durchsuchen")
