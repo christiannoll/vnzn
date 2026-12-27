@@ -7,6 +7,8 @@ struct StatisticsView: View {
     @Environment(Router.self) var router: Router
     @Environment(MetaData.self) var metaData: MetaData
     @Environment(SiteStatistics.self) var statistics: SiteStatistics
+    
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     var body: some View {
         List {
@@ -74,6 +76,8 @@ struct StatisticsView: View {
                 await statistics.createStatistics(posts, index: metaData.index, tags: metaData.tags, serials: metaData.serials)
             }
         }
+        .modifier(IgnoreInnerInset(edge: .trailing))
+        .contentMargins(.top, verticalSizeClass == .compact ? 0 : nil, for: .scrollContent)
         .navigationTitle("Statistik")
     }
 }
