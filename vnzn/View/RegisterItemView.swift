@@ -10,6 +10,8 @@ struct RegisterItemView: View {
                 PostRow(post: post, posts: item.posts, action: {})
             }
         }
+        .modifier(IgnoreInnerInset(edge: .trailing))
         .navigationTitle(item.content)
+        .scrollContentBackground(.hidden)
     }
 }

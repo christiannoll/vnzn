@@ -32,5 +32,6 @@ struct TopicsCloudView: View {
             }
             .navigationTitle("Themenwolke")
         }
+        .modifier(IgnoreInnerInset(edge: .trailing))
     }
 }

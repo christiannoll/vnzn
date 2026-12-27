@@ -32,5 +32,6 @@ struct PersonsCloudView: View {
             }
             .navigationTitle("Personenwolke")
         }
+        .modifier(IgnoreInnerInset(edge: .trailing))
     }
 }
