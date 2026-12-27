@@ -26,5 +26,6 @@ struct ShortStoriesView: View {
         }
         .navigationTitle("Kurzgeschichten")
         .scrollContentBackground(.hidden)
+        .modifier(IgnoreInnerInset(edge: .trailing))
     }
 }
