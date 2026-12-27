@@ -6,6 +6,8 @@ struct MoviesView: View {
     @Query(sort: \Post.date) var posts: [Post]
     @Environment(Router.self) var router: Router
     @Environment(MetaData.self) var metaData: MetaData
+    
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     @State private var sortOrderReversed: Bool = false
 
@@ -43,6 +45,8 @@ struct MoviesView: View {
                 await metaData.movies.createMoviesRegister(posts)
             }
         }
+        .modifier(IgnoreInnerInset(edge: .trailing))
+        .contentMargins(.top, verticalSizeClass == .compact ? 0 : nil, for: .scrollContent)
         .navigationTitle("Filme")
     }
 

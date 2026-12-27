@@ -6,6 +6,8 @@ struct BooksView: View {
     @Query(sort: \Post.date) var posts: [Post]
     @Environment(Router.self) var router: Router
     @Environment(MetaData.self) var metaData: MetaData
+    
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     @State private var sortOrderReversed = false
 
@@ -43,6 +45,8 @@ struct BooksView: View {
                 await metaData.books.createBooksRegister(posts)
             }
         }
+        .modifier(IgnoreInnerInset(edge: .trailing))
+        .contentMargins(.top, verticalSizeClass == .compact ? 0 : nil, for: .scrollContent)
         .navigationTitle("Bücher")
     }
 
