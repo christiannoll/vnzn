@@ -1,4 +1,5 @@
 import SwiftUI
+import SafariServices
 
 struct LinkItem: Identifiable {
     let id = UUID()
@@ -18,6 +19,7 @@ struct LinkItemView: View {
     private let tagItem: TagItem
     private let sections: [LinkSection]
     
+    @Environment(Router.self) var router: Router
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     
     let columns = [
@@ -58,6 +60,13 @@ struct LinkItemView: View {
         }
         .modifier(IgnoreInnerInset(edge: .trailing))
         .navigationTitle(tagItem.key)
+        .environment(\.openURL, OpenURLAction { url in
+            guard ["http", "https"].contains(url.scheme?.lowercased() ?? "") else {
+                return .systemAction
+            }
+            router.currentNavigationPath.append(NavigationTarget.web(url))
+            return .handled
+        })
     }
     
     private func row(for item: LinkItem) -> some View {
@@ -76,7 +85,7 @@ struct LinkItemView: View {
                         .foregroundStyle(.gray)
                 }
                 Spacer()
-                Image(systemName: "arrow.up.right")
+                Image(systemName: "chevron.right")
                     .foregroundStyle(.tertiary)
             }
         }
