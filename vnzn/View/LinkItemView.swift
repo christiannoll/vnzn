@@ -19,12 +19,18 @@ struct LinkItemView: View {
     private let tagItem: TagItem
     private let sections: [LinkSection]
     
+    @State private var isAscending = true
+    
     @Environment(Router.self) var router: Router
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     
-    let columns = [
+    private let columns = [
         GridItem(.adaptive(minimum: 220))
     ]
+    
+    private var sortedSections: [LinkSection] {
+        isAscending ? sections : Array(sections.reversed())
+    }
     
     init(tagItem: TagItem) {
         self.tagItem = tagItem
@@ -36,7 +42,7 @@ struct LinkItemView: View {
             if verticalSizeClass == .compact {
                 ScrollView {
                     LazyVGrid(columns: columns, spacing: 30) {
-                        ForEach(sections) { section in
+                        ForEach(sortedSections) { section in
                             Section(section.letter) {
                                 ForEach(section.items) { item in
                                     row(for: item)
@@ -67,6 +73,13 @@ struct LinkItemView: View {
             router.currentNavigationPath.append(NavigationTarget.web(url))
             return .handled
         })
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("sort", systemImage: "chevron.up.chevron.down") {
+                    isAscending.toggle()
+                }
+            }
+        }
     }
     
     private func row(for item: LinkItem) -> some View {
